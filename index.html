@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡CONTESTAME SARA!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2ed573;
+            --bg: #1e1e2e;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Bungee', cursive;
+            font-size: 3rem;
+            color: #ffda79;
+            text-shadow: 5px 5px #ff4757;
+            margin-bottom: 20px;
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: absolute;
+            box-shadow: 0 10px 0px rgba(0,0,0,0.2);
+        }
+
+        #si {
+            background-color: var(--secondary);
+            left: 20%;
+            top: 50%;
+        }
+
+        #no {
+            background-color: var(--primary);
+            right: 20%;
+            top: 50%;
+            z-index: 100;
+        }
+
+        #mensaje-burlon {
+            margin-top: 20px;
+            height: 30px;
+            color: #7bed9f;
+            font-weight: bold;
+        }
+
+        /* Estilos de la Carta */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #ff4757;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0 0 10px 10px;
+            animation: openLetter 1s forwards;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: -100px;
+            left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 100px solid #ff4757;
+            transition: transform 0.5s 0.5s;
+            transform-origin: bottom;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 0;
+            width: 90%;
+            height: 0;
+            background: white;
+            color: #333;
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 10px 10px 0 0;
+            transition: height 0.8s 1s, bottom 0.8s 1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .opened .letter {
+            height: 250px;
+            bottom: 50px;
+        }
+
+        .opened .envelope::before {
+            transform: rotateX(180deg);
+            z-index: -1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>¡Contestame Sara!! 🙄💅</h1>
+    
+    <div id="mensaje-burlon"></div>
+
+    <div class="container">
+        <button id="si" class="btn" onclick="abrirCarta()">SÍ</button>
+        <button id="no" class="btn" onmouseover="moverBoton()" onclick="moverBoton()">NO</button>
+    </div>
+
+    <div id="overlay" class="overlay">
+        <div id="envelope-wrapper" class="envelope">
+            <div class="letter">
+                <p>Sabía que ibas a decir que sí... <br> No tenías de otra, reina 😝😝😝</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let intentos = 0;
+        const btnNo = document.getElementById('no');
+        const mensaje = document.getElementById('mensaje-burlon');
+        
+        const frases = [
+            "¡Casi me das! 😜",
+            "¿Tan mala puntería tienes? 😂",
+            "Nop, por ahí no es...",
+            "¡Uy, qué lenta! 🐢",
+            "¿Segura que no quieres decir SÍ? 😏",
+            "A este paso terminamos en 2027...",
+            "¡Me rindo! (Mentira, sigue intentando) 🤡",
+            "Sara, por favor, mis dedos se cansan...",
+            "¡Ya casi! (O no) 🙊",
+            "Última oportunidad antes de que desaparezca..."
+        ];
+
+        function moverBoton() {
+            if (intentos < 10) {
+                // Calcular posiciones aleatorias dentro de la pantalla
+                const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+                const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+                
+                btnNo.style.position = 'fixed';
+                btnNo.style.left = x + 'px';
+                btnNo.style.top = y + 'px';
+                
+                mensaje.innerText = frases[intentos];
+                intentos++;
+            } else {
+                btnNo.style.display = 'none';
+                mensaje.innerText = "¡JA! Se acabó el botón. Ahora dime que sí. 😎";
+            }
+        }
+
+        function abrirCarta() {
+            document.getElementById('overlay').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('envelope-wrapper').classList.add('opened');
+            }, 100);
+        }
+    </script>
+</body>
+</html>
+
